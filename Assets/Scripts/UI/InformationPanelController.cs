@@ -129,7 +129,7 @@ public class InformationPanelController : MonoBehaviour
                         this.doorMaterialInput.SetValueWithoutNotify(Int32.Parse(editableDefaultValues[flag]));
                         break;
                     case InformationFlag.WINDOW_MATERIAL:
-                        this.wallMaterialInput.SetValueWithoutNotify(Int32.Parse(editableDefaultValues[flag]));
+                        this.windowMaterialInput.SetValueWithoutNotify(Int32.Parse(editableDefaultValues[flag]));
                         break;
                 }
             }

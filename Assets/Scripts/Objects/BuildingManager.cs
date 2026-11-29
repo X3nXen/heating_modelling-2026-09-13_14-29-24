@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 /**
@@ -88,7 +87,7 @@ public class BuildingManager: MonoBehaviour
                 {
                     walls.Add(child.gameObject);
                     wallComponent.Init(infoPanelOpen);
-                    ClickDrawingObject clickDrawingObject = child.AddComponent<ClickDrawingObject>();
+                    ClickDrawingObject clickDrawingObject = child.gameObject.AddComponent<ClickDrawingObject>();
                     wallClickDrawingObjects.Add(clickDrawingObject);
                     if(child.gameObject.transform.localScale.x > child.gameObject.transform.localScale.z)
                     {

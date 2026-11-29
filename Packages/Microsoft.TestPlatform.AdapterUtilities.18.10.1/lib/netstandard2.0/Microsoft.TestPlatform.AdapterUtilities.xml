@@ -1,0 +1,488 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Microsoft.TestPlatform.AdapterUtilities</name>
+    </assembly>
+    <members>
+        <member name="T:Microsoft.TestPlatform.AdapterUtilities.HierarchyConstants">
+            <summary>
+            Constants to help declare Hierarchy test property.
+            </summary>
+        </member>
+        <member name="F:Microsoft.TestPlatform.AdapterUtilities.HierarchyConstants.HierarchyLabel">
+            <summary>
+            Label to use on Hierarchy test property.
+            </summary>
+        </member>
+        <member name="F:Microsoft.TestPlatform.AdapterUtilities.HierarchyConstants.HierarchyPropertyId">
+            <summary>
+            Property id to use on Hierarchy test property.
+            </summary>
+        </member>
+        <member name="T:Microsoft.TestPlatform.AdapterUtilities.HierarchyConstants.Levels">
+            <summary>
+            Meanings of the indices in the Hierarchy array.
+            </summary>
+        </member>
+        <member name="F:Microsoft.TestPlatform.AdapterUtilities.HierarchyConstants.Levels.TotalLevelCount">
+            <summary>
+            Total length of Hierarchy array.
+            </summary>
+            <remarks>
+            Currently the order for this is usually:
+            <c>Assembly Display Name</c>, <c>Namespace</c>, <c>ClassName</c>, <c>Managed Method Name</c>.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.TestPlatform.AdapterUtilities.HierarchyConstants.Levels.ContainerIndex">
+            <summary>
+            Index of the test container element of the array.
+            </summary>
+            <remarks>
+            This is usually test asssembly display name.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.TestPlatform.AdapterUtilities.HierarchyConstants.Levels.NamespaceIndex">
+            <summary>
+            Index of the namespace element of the array.
+            </summary>
+            <remarks>
+            This is usually test namespace without class name.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.TestPlatform.AdapterUtilities.HierarchyConstants.Levels.ClassIndex">
+            <summary>
+            Index of the class element of the array.
+            </summary>
+            <remarks>
+            This is usually test class name without namespace.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.TestPlatform.AdapterUtilities.HierarchyConstants.Levels.TestGroupIndex">
+            <summary>
+            Index of the test group element of the array.
+            </summary>
+            <remarks>
+            This is usually test method name.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.TestPlatform.AdapterUtilities.ManagedNameConstants">
+            <summary>
+            Contants to help declare ManagedType and ManagedMethod test properties.
+            </summary>
+        </member>
+        <member name="F:Microsoft.TestPlatform.AdapterUtilities.ManagedNameConstants.ManagedTypeLabel">
+            <summary>
+            Label to use on ManagedType test property.
+            </summary>
+        </member>
+        <member name="F:Microsoft.TestPlatform.AdapterUtilities.ManagedNameConstants.ManagedMethodLabel">
+            <summary>
+            Label to use on ManagedMethod test property.
+            </summary>
+        </member>
+        <member name="F:Microsoft.TestPlatform.AdapterUtilities.ManagedNameConstants.ManagedTypePropertyId">
+            <summary>
+            Property id to use on ManagedType test property.
+            </summary>
+        </member>
+        <member name="F:Microsoft.TestPlatform.AdapterUtilities.ManagedNameConstants.ManagedMethodPropertyId">
+            <summary>
+            Property id to use on ManagedMethod test property.
+            </summary>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.ManagedNameUtilities.ManagedNameHelper.GetManagedName(System.Reflection.MethodBase,System.String@,System.String@)">
+            <summary>
+            Gets fully qualified managed type and method name from given <see href="MethodBase" /> instance.
+            </summary>
+            <param name="method">
+            A <see cref="T:System.Reflection.MethodBase" /> instance to get fully qualified managed type and method name.
+            </param>
+            <param name="managedTypeName">
+            When this method returns, contains the fully qualified managed type name of the <paramref name="method"/>.
+            This parameter is passed uninitialized; any value originally supplied in result will be overwritten.
+            The format is defined in <see href="https://github.com/microsoft/vstest/blob/main/docs/RFCs/0017-Managed-TestCase-Properties.md#managedtype-property">the RFC</see>.
+            </param>
+            <param name="managedMethodName">
+            When this method returns, contains the fully qualified managed method name of the <paramref name="method"/>.
+            This parameter is passed uninitialized; any value originally supplied in result will be overwritten.
+            The format is defined in <see href="https://github.com/microsoft/vstest/blob/main/docs/RFCs/0017-Managed-TestCase-Properties.md#managedmethod-property">the RFC</see>.
+            </param>
+            <exception cref="T:System.ArgumentNullException">
+            <paramref name="method"/> is null.
+            </exception>
+            <exception cref="T:System.NotSupportedException">
+            <paramref name="method"/> must describe a method.
+            </exception>
+            <exception cref="T:System.NotImplementedException">
+            Required functionality on <paramref name="method"/> is missing on the current platform.
+            </exception>
+            <remarks>
+            More information about <paramref name="managedTypeName"/> and <paramref name="managedMethodName"/> can be found in
+            <see href="https://github.com/microsoft/vstest/blob/main/docs/RFCs/0017-Managed-TestCase-Properties.md">the RFC</see>.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.ManagedNameUtilities.ManagedNameHelper.GetManagedName(System.Reflection.MethodBase,System.String@,System.String@,System.String[]@)">
+            <summary>
+            Gets fully qualified managed type and method name from given <see href="MethodBase" /> instance.
+            </summary>
+            <param name="method">
+            A <see cref="T:System.Reflection.MethodBase" /> instance to get fully qualified managed type and method name.
+            </param>
+            <param name="managedTypeName">
+            When this method returns, contains the fully qualified managed type name of the <paramref name="method"/>.
+            This parameter is passed uninitialized; any value originally supplied in result will be overwritten.
+            The format is defined in <see href="https://github.com/microsoft/vstest/blob/main/docs/RFCs/0017-Managed-TestCase-Properties.md#managedtype-property">the RFC</see>.
+            </param>
+            <param name="managedMethodName">
+            When this method returns, contains the fully qualified managed method name of the <paramref name="method"/>.
+            This parameter is passed uninitialized; any value originally supplied in result will be overwritten.
+            The format is defined in <see href="https://github.com/microsoft/vstest/blob/main/docs/RFCs/0017-Managed-TestCase-Properties.md#managedmethod-property">the RFC</see>.
+            </param>
+            <param name="hierarchyValues">
+            When this method returns, contains the default test hierarchy values of the <paramref name="method"/>.
+            This parameter is passed uninitialized; any value originally supplied in result will be overwritten.
+            </param>
+            <exception cref="T:System.ArgumentNullException">
+            <paramref name="method"/> is null.
+            </exception>
+            <exception cref="T:System.NotSupportedException">
+            <paramref name="method"/> must describe a method.
+            </exception>
+            <exception cref="T:System.NotImplementedException">
+            Required functionality on <paramref name="method"/> is missing on the current platform.
+            </exception>
+            <remarks>
+            More information about <paramref name="managedTypeName"/> and <paramref name="managedMethodName"/> can be found in
+            <see href="https://github.com/microsoft/vstest/blob/main/docs/RFCs/0017-Managed-TestCase-Properties.md">the RFC</see>.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.ManagedNameUtilities.ManagedNameHelper.GetManagedHierarchy(System.Reflection.MethodBase)">
+            <summary>
+            Gets default hierarchy values for a given <paramref name="method"/>.
+            </summary>
+            <param name="method">
+            A <see cref="T:System.Reflection.MethodBase" /> instance to get default hierarchy values.
+            </param>
+            <exception cref="T:System.ArgumentNullException">
+            <paramref name="method"/> is null.
+            </exception>
+            <exception cref="T:System.NotSupportedException">
+            <paramref name="method"/> must describe a method.
+            </exception>
+            <exception cref="T:System.NotImplementedException">
+            Required functionality on <paramref name="method"/> is missing on the current platform.
+            </exception>
+            <returns>
+            The hierarchy values.
+            </returns>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.ManagedNameUtilities.ManagedNameHelper.GetMethod(System.Reflection.Assembly,System.String,System.String)">
+            <summary>
+            Gets the <see cref="T:System.Reflection.MethodBase"/> object with the specified <paramref name="managedTypeName"/>
+            and <paramref name="managedMethodName"/> in the <paramref name="assembly"/> instance.
+            </summary>
+            <param name="assembly">
+            An <see cref="T:System.Reflection.Assembly" /> instance to search in.
+            </param>
+            <param name="managedTypeName">
+            The fully qualified managed name of the type.
+            The format is defined in <see href="https://github.com/microsoft/vstest/blob/main/docs/RFCs/0017-Managed-TestCase-Properties.md#managedtype-property">the RFC</see>.
+            </param>
+            <param name="managedMethodName">
+            The fully qualified managed name of the method.
+            The format is defined in <see href="https://github.com/microsoft/vstest/blob/main/docs/RFCs/0017-Managed-TestCase-Properties.md#managedmethod-property">the RFC</see>.
+            </param>
+            <returns>
+            A <see cref="T:System.Reflection.MethodBase" /> object that represents specified parameters, throws if null.
+            </returns>
+            <exception cref="T:Microsoft.TestPlatform.AdapterUtilities.ManagedNameUtilities.InvalidManagedNameException">
+            Values specified with <paramref name="managedTypeName"/> and <paramref name="managedMethodName"/>
+            does not correspond to a method in the <paramref name="assembly"/> instance, or malformed.
+            </exception>
+            <remarks>
+            More information about <paramref name="managedTypeName"/> and <paramref name="managedMethodName"/> can be found in
+            <see href="https://github.com/microsoft/vstest/blob/main/docs/RFCs/0017-Managed-TestCase-Properties.md">the RFC</see>.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.ManagedNameUtilities.ManagedNameParser.ParseManagedTypeName(System.String,System.String@,System.String@)">
+            <summary>
+            Parses a given fully qualified managed type name into its namespace and type name.
+            </summary>
+            <param name="managedTypeName">
+            The fully qualified managed type name to parse.
+            The format is defined in <see href="https://github.com/microsoft/vstest/blob/main/RFCs/0017-Managed-TestCase-Properties.md#managedtype-property">the RFC</see>.
+            </param>
+            <param name="namespaceName">
+            When this method returns, contains the parsed namespace name of the <paramref name="managedTypeName"/>.
+            This parameter is passed uninitialized; any value originally supplied in result will be overwritten.
+            </param>
+            <param name="typeName">
+            When this method returns, contains the parsed type name of the <paramref name="managedTypeName"/>.
+            This parameter is passed uninitialized; any value originally supplied in result will be overwritten.
+            </param>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.ManagedNameUtilities.ManagedNameParser.ParseManagedMethodName(System.String,System.String@,System.Int32@,System.String[]@)">
+            <summary>
+            Parses a given fully qualified managed method name into its name, arity and parameter types.
+            </summary>
+            <param name="managedMethodName">
+            The fully qualified managed method name to parse.
+            The format is defined in <see href="https://github.com/microsoft/vstest/blob/main/RFCs/0017-Managed-TestCase-Properties.md#managedmethod-property">the RFC</see>.
+            </param>
+            <param name="methodName">
+            When this method returns, contains the parsed method name of the <paramref name="managedMethodName"/>.
+            This parameter is passed uninitialized; any value originally supplied in result will be overwritten.
+            </param>
+            <param name="arity">
+            When this method returns, contains the parsed arity of the <paramref name="managedMethodName"/>.
+            This parameter is passed uninitialized; any value originally supplied in result will be overwritten.
+            </param>
+            <param name="parameterTypes">
+            When this method returns, contains the parsed parameter types of the <paramref name="managedMethodName"/>.
+            If there are no parameter types in <paramref name="managedMethodName"/>, <paramref name="parameterTypes"/> is set to <see langword="null"/>.
+            This parameter is passed uninitialized; any value originally supplied in result will be overwritten.
+            </param>
+            <exception cref="T:Microsoft.TestPlatform.AdapterUtilities.ManagedNameUtilities.InvalidManagedNameException">
+            Thrown if <paramref name="managedMethodName"/> contains spaces, incomplete, or the arity isn't numeric.
+            </exception>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.StringUtils.IsNullOrEmpty(System.String)">
+            <inheritdoc cref="M:System.String.IsNullOrEmpty(System.String)"/>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.StringUtils.IsNullOrWhiteSpace(System.String)">
+            <inheritdoc cref="M:System.String.IsNullOrWhiteSpace(System.String)"/>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.TPDebug.Assert(System.Boolean)">
+            <inheritdoc cref="M:System.Diagnostics.Debug.Assert(System.Boolean)"/>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.TPDebug.Assert(System.Boolean,System.String)">
+            <inheritdoc cref="M:System.Diagnostics.Debug.Assert(System.Boolean,System.String)"/>
+        </member>
+        <member name="T:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.ErrorCannotAppendAfterHashCalculation">
+            <summary>
+              Looks up a localized string similar to Cannot append to a TestIdProvider, after GetId or GetHash method is called..
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.ErrorIncompleteManagedName">
+            <summary>
+              Looks up a localized string similar to ManagedName is incomplete.
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.ErrorInvalidSequenceAt">
+            <summary>
+              Looks up a localized string similar to Invalid escape sequence! (segment: {0}, pos: {1}).
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.ErrorMethodArityMustBeNumeric">
+            <summary>
+              Looks up a localized string similar to Method arity must be numeric..
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.ErrorMethodExpectedAsAnArgument">
+            <summary>
+              Looks up a localized string similar to Argument must be a method. (Argument name: {0}).
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.ErrorMethodNotFound">
+            <summary>
+              Looks up a localized string similar to Method &apos;{0}&apos; not found on type &apos;{1}&apos;.
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.ErrorNoClosingQuote">
+            <summary>
+              Looks up a localized string similar to A closing single quote was expected at the end of the segment! (segment: {0}).
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.ErrorTypeNotFound">
+            <summary>
+              Looks up a localized string similar to Type &apos;{0}&apos; not found.
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.ErrorUnexpectedCharactersAtEnd">
+            <summary>
+              Looks up a localized string similar to Unexpected characters after the end of the ManagedName (pos: {0}).
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.ErrorWhitespaceNotValid">
+            <summary>
+              Looks up a localized string similar to Whitespace is not valid in a ManagedName (pos: {0}).
+            </summary>
+        </member>
+        <member name="P:Microsoft.TestPlatform.AdapterUtilities.Resources.Resources.MethodNotImplementedOnPlatform">
+            <summary>
+              Looks up a localized string similar to &apos;{0}.{1}&apos; is not implemented on this platform!.
+            </summary>
+        </member>
+        <member name="T:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider">
+            <summary>
+            Used to generate id for tests.
+            </summary>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider"/> class.
+            </summary>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.AppendString(System.String)">
+            <summary>
+            Appends a string to id generation seed.
+            </summary>
+            <param name="str">String to append to the id seed.</param>
+            <exception cref="T:System.InvalidOperationException">Thrown if <see cref="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.GetHash"/> or <see cref="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.GetId"/> is called already.</exception>
+            <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="str"/> is <see langword="null"/>.</exception>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.AppendBytes(System.Byte[])">
+            <summary>
+            Appends an array of bytes to id generation seed.
+            </summary>
+            <param name="bytes">Array to append to the id seed.</param>
+            <exception cref="T:System.InvalidOperationException">Thrown if <see cref="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.GetHash"/> or <see cref="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.GetId"/> is called already.</exception>
+            <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="bytes"/> is <see langword="null"/>.</exception>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.GetHash">
+            <summary>
+            Calculates the Id seed.
+            </summary>
+            <returns>An array containing the seed.</returns>
+            <remarks>
+            <see cref="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.AppendBytes(System.Byte[])"/> and <see cref="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.AppendString(System.String)"/> cannot be called
+            on instance after this method is called.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.GetId">
+            <summary>
+            Calculates the Id from the seed.
+            </summary>
+            <returns>Id</returns>
+            <remarks>
+            <see cref="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.AppendBytes(System.Byte[])"/> and <see cref="M:Microsoft.TestPlatform.AdapterUtilities.TestIdProvider.AppendString(System.String)"/> cannot be called
+            on instance after this method is called.
+            </remarks>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.AllowNullAttribute">
+            <summary>Specifies that null is allowed as an input even if the corresponding type disallows it.</summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.DisallowNullAttribute">
+            <summary>Specifies that null is disallowed as an input even if the corresponding type allows it.</summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.MaybeNullAttribute">
+            <summary>Specifies that an output may be null even if the corresponding type disallows it.</summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.NotNullAttribute">
+            <summary>Specifies that an output will not be null even if the corresponding type allows it.</summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.MaybeNullWhenAttribute">
+            <summary>Specifies that when a method returns <see cref="P:System.Diagnostics.CodeAnalysis.MaybeNullWhenAttribute.ReturnValue"/>, the parameter may be null even if the corresponding type disallows it.</summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.MaybeNullWhenAttribute.#ctor(System.Boolean)">
+            <summary>Initializes the attribute with the specified return value condition.</summary>
+            <param name="returnValue">
+            The return value condition. If the method returns this value, the associated parameter may be null.
+            </param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.MaybeNullWhenAttribute.ReturnValue">
+            <summary>Gets the return value condition.</summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.NotNullWhenAttribute">
+            <summary>Specifies that when a method returns <see cref="P:System.Diagnostics.CodeAnalysis.NotNullWhenAttribute.ReturnValue"/>, the parameter will not be null even if the corresponding type allows it.</summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.NotNullWhenAttribute.#ctor(System.Boolean)">
+            <summary>Initializes the attribute with the specified return value condition.</summary>
+            <param name="returnValue">
+            The return value condition. If the method returns this value, the associated parameter will not be null.
+            </param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.NotNullWhenAttribute.ReturnValue">
+            <summary>Gets the return value condition.</summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.NotNullIfNotNullAttribute">
+            <summary>Specifies that the output will be non-null if the named parameter is non-null.</summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.NotNullIfNotNullAttribute.#ctor(System.String)">
+            <summary>Initializes the attribute with the associated parameter name.</summary>
+            <param name="parameterName">
+            The associated parameter name.  The output will be non-null if the argument to the parameter specified is non-null.
+            </param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.NotNullIfNotNullAttribute.ParameterName">
+            <summary>Gets the associated parameter name.</summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.DoesNotReturnAttribute">
+            <summary>Applied to a method that will never return under any circumstance.</summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.DoesNotReturnIfAttribute">
+            <summary>Specifies that the method will not return if the associated Boolean parameter is passed the specified value.</summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.DoesNotReturnIfAttribute.#ctor(System.Boolean)">
+            <summary>Initializes the attribute with the specified parameter value.</summary>
+            <param name="parameterValue">
+            The condition parameter value. Code after the method will be considered unreachable by diagnostics if the argument to
+            the associated parameter matches this value.
+            </param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.DoesNotReturnIfAttribute.ParameterValue">
+            <summary>Gets the condition parameter value.</summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.MemberNotNullAttribute">
+            <summary>Specifies that the method or property will ensure that the listed field and property members have not-null values.</summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.MemberNotNullAttribute.#ctor(System.String)">
+            <summary>Initializes the attribute with a field or property member.</summary>
+            <param name="member">
+            The field or property member that is promised to be not-null.
+            </param>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.MemberNotNullAttribute.#ctor(System.String[])">
+            <summary>Initializes the attribute with the list of field and property members.</summary>
+            <param name="members">
+            The list of field and property members that are promised to be not-null.
+            </param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.MemberNotNullAttribute.Members">
+            <summary>Gets field or property member names.</summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute">
+            <summary>Specifies that the method or property will ensure that the listed field and property members have not-null values when returning with the specified return value condition.</summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute.#ctor(System.Boolean,System.String)">
+            <summary>Initializes the attribute with the specified return value condition and a field or property member.</summary>
+            <param name="returnValue">
+            The return value condition. If the method returns this value, the associated parameter will not be null.
+            </param>
+            <param name="member">
+            The field or property member that is promised to be not-null.
+            </param>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute.#ctor(System.Boolean,System.String[])">
+            <summary>Initializes the attribute with the specified return value condition and list of field and property members.</summary>
+            <param name="returnValue">
+            The return value condition. If the method returns this value, the associated parameter will not be null.
+            </param>
+            <param name="members">
+            The list of field and property members that are promised to be not-null.
+            </param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute.ReturnValue">
+            <summary>Gets the return value condition.</summary>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute.Members">
+            <summary>Gets field or property member names.</summary>
+        </member>
+    </members>
+</doc>

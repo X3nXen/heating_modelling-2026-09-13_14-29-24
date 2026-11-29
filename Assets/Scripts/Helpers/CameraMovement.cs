@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
 public class CameraMovement : MonoBehaviour
 {
     private float moveSpeed = 50f;
