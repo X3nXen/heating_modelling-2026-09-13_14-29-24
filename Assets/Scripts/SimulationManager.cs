@@ -160,7 +160,7 @@ public class SimulationManager : MonoBehaviour
 
         this.uiController.UpdateTimeDisplay(simulationTime);
         this.uiController.UpdateGlobalInformation(Math.Round(grid.GetAverageInsideTemperature(), 2).ToString(), this.insideHeat.ToString(), this.outsideHeat.ToString());
-        grid.RecalculatePoints(timeStep);
+        grid.RecalculatePoints(Time.deltaTime * timeStep);
     }
 
     /**
@@ -173,8 +173,8 @@ public class SimulationManager : MonoBehaviour
         if (isStarted)
         {
             isStarted = false;
+            this.uiController.ToggleStartButtonSprite(isStarted);
             this.uiController.BlockOnSimulationStart(isStarted);
-            this.uiController.ToggleStartButtonSprite();
             this.BlockDraggingObjects(true);
             grid.CleanUp();
             return;
@@ -185,7 +185,7 @@ public class SimulationManager : MonoBehaviour
         simulationTime = 0;
         this.BlockDrawingObjects();
         this.BlockDraggingObjects(false);
-        this.uiController.ToggleStartButtonSprite();
+        this.uiController.ToggleStartButtonSprite(isStarted);
         this.uiController.UpdateTimeDisplay(0f);
         this.uiController.BlockOnSimulationStart(isStarted);
     }

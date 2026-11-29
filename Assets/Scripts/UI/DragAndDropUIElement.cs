@@ -73,14 +73,6 @@ public class DragAndDropUIElement: UIObject, IBeginDragHandler, IEndDragHandler,
 
             this.dragItem.transform.position = hit.point + itemHeightOffset + rotatedWidthOffset;
         }
-        else
-        {
-            Plane groundPlane = new Plane(Vector3.up, Vector3.zero);
-            if (groundPlane.Raycast(ray, out float distance))
-            {
-                this.dragItem.transform.position = ray.GetPoint(distance);
-            }
-        }
     }
 
     public void SetPrefab(GameObject prefab)

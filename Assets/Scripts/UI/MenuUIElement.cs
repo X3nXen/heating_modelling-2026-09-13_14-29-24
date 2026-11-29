@@ -7,7 +7,6 @@ using UnityEngine.UI;
 public class MenuUIElement: MonoBehaviour
 {
     private GameObject[] collapseElements;
-    private GameObject[] expandElements;
     private GameObject uiElementPrefab;
 
     private List<DragAndDropUIElement> uIObjects;
@@ -72,11 +71,6 @@ public class MenuUIElement: MonoBehaviour
     public void SetCollapseElements(GameObject[] collapseElements)
     {
         this.collapseElements = collapseElements;
-    }
-
-    public void SetExpandElements(GameObject[] expandElements)
-    {
-        this.expandElements = expandElements;
     }
 
     public void BlockDragObjects(bool block)

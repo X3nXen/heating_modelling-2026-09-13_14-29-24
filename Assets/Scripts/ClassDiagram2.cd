@@ -78,7 +78,7 @@
       <Method Name="IsResizePanelOpen" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>CwIAAAHAQMMQBAAQkwAIxEiMgiaUAAAJAQICIABgAiA=</HashCode>
+      <HashCode>CwIAAAHAQMMQBAAQkwAIxAiMgiaUAAAJAQICIABgAiA=</HashCode>
       <FileName>Assets\Scripts\UI\UIController.cs</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
@@ -89,10 +89,9 @@
     <Position X="22" Y="23.25" Width="3" />
     <Members>
       <Method Name="SetCollapseElements" Hidden="true" />
-      <Method Name="SetExpandElements" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAABAgAAaAAAAGAAEAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
+      <HashCode>AAABAgAAKAAAACAAEAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
       <FileName>Assets\Scripts\UI\MenuUIElement.cs</FileName>
     </TypeIdentifier>
     <ShowAsCollectionAssociation>
@@ -119,6 +118,7 @@
       <Method Name="SetCanDrag" Hidden="true" />
       <Method Name="SetComponentToCopy" Hidden="true" />
       <Method Name="SetLayerMask" Hidden="true" />
+      <Method Name="SetPrefab" Hidden="true" />
     </Members>
     <TypeIdentifier>
       <HashCode>AAAAgABEIEACEABAAABAEEIAAEABICEAAAAAAAAAACE=</HashCode>
@@ -369,7 +369,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="CameraMovement">
-    <Position X="12.75" Y="16.25" Width="2.25" />
+    <Position X="12.75" Y="16.25" Width="2" />
     <Members>
       <Method Name="IsFreeMovement" Hidden="true" />
       <Method Name="SetFreeMovement" Hidden="true" />
@@ -443,7 +443,7 @@
     </TypeIdentifier>
   </Enum>
   <Enum Name="InformationFlag">
-    <Position X="15.5" Y="19.5" Width="1.5" />
+    <Position X="15.5" Y="19.5" Width="1.75" />
     <TypeIdentifier>
       <HashCode>gDAAAAAAQAAACQAAAAAABAAAAIAAAAAAAAAAAAAAAAU=</HashCode>
       <FileName>Assets\Scripts\Objects\InformationFlag.cs</FileName>

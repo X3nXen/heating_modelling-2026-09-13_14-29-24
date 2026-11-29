@@ -23,7 +23,6 @@ public class GridPoint: ASimulationObject
         return pointComponent;
     }
 
-    [SerializeField]
     private float currentHeat;
     private float nextHeat;
     private bool isLocked = false;
@@ -45,17 +44,57 @@ public class GridPoint: ASimulationObject
     {
         if (isLocked)
         {
+            nextHeat = currentHeat;
             return;
         }
 
+        float safeSection = Mathf.Max(sectionSize, 0.0001f);
+        float geom = timeStep / (safeSection * safeSection);
+        bool isAir = Mathf.Abs(diffusivity - 1.9e-5f) < 1e-8f;
+        float myY = this.gameObject.transform.position.y;
+
         float sum = 0f;
+        float radiationGain = 0f;
+        float convectionDelta = 0f;
+
+        float minHeat = currentHeat;
+        float maxHeat = currentHeat;
+
         foreach (GridPoint point in neighbors)
         {
-            sum += point.GetCurrentHeat();
+            float nHeat = point.GetCurrentHeat();
+            sum += nHeat;
+
+            if (nHeat < minHeat) minHeat = nHeat;
+            if (nHeat > maxHeat) maxHeat = nHeat;
+
+            bool neighborRadiates = point.isLocked || Mathf.Abs(point.diffusivity - 1.9e-5f) >= 1e-8f;
+            if (neighborRadiates && nHeat > currentHeat)
+            {
+                float airAttenuation = isAir ? 0.01f : 1f;
+                radiationGain += (nHeat - currentHeat) * 0.0005f * airAttenuation * timeStep;
+            }
+
+            if (isAir)
+            {
+                float dy = point.gameObject.transform.position.y - myY;
+
+                if (dy > 0.01f && currentHeat > nHeat)
+                {
+                    convectionDelta += (currentHeat - nHeat) * 0.0012f * timeStep;
+                }
+                else if (dy < -0.01f && nHeat > currentHeat)
+                {
+                    convectionDelta += (nHeat - currentHeat) * 0.0008f * timeStep;
+                }
+            }
         }
 
-        float delta = this.diffusivity * (timeStep / (sectionSize * sectionSize)) * (sum - neighbors.Count * currentHeat);
-        nextHeat = Mathf.Max(currentHeat + delta, outsideHeat);
+        float conductionDelta = diffusivity * geom * (sum - neighbors.Count * currentHeat);
+        float candidateHeat = currentHeat + conductionDelta + radiationGain + convectionDelta;
+
+        candidateHeat = Mathf.Clamp(candidateHeat, minHeat, maxHeat);
+        nextHeat = Mathf.Max(candidateHeat, outsideHeat);
     }
 
     public float ApplyNextHeat()

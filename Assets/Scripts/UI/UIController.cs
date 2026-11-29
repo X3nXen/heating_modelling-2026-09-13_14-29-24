@@ -14,7 +14,6 @@ public class UIController : MonoBehaviour
 {
     private Sprite[] startButtonSprites;
     private Image startButton;
-    private bool isStarted = false;
 
     private Sprite[] speedButtonSprites;
     private Image speedButton;
@@ -149,9 +148,8 @@ public class UIController : MonoBehaviour
         speedButton.sprite = speedButtonSprites[speedButtonIndex];
     }
 
-    public void ToggleStartButtonSprite()
+    public void ToggleStartButtonSprite(bool isStarted)
     {
-        isStarted = !isStarted;
         startButton.sprite = startButtonSprites[isStarted ? 0 : 1];
     }
 

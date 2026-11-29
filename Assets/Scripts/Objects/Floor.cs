@@ -10,6 +10,7 @@ public class Floor : ASimulationObject, IInformationPanelOpener
     {
         this.editableDefaultValues = new Dictionary<InformationFlag, string>();
         this.canMove = false;
+        this.diffusivity = 0.00000030f;
         InitInfoPanel(new List<InformationFlag>() { InformationFlag.OBJECT_NAME, InformationFlag.RESIZE_ACTION }, informationPanelOpener);
     }
 
