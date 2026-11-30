@@ -54,8 +54,8 @@ public class SimulationGrid : MonoBehaviour
             return;
 
         this.verticalPointCount = (int)(scaledVerticalLength / sectionSize);
-        this.horizontalPointCount = (int)(scaledDepth / sectionSize);
-        this.depthPointCount = (int)(scaledHorizontalLength / sectionSize);
+        this.horizontalPointCount = (int)(scaledHorizontalLength / sectionSize);
+        this.depthPointCount = (int)(scaledDepth / sectionSize);
         pointObjects = new List<GameObject>();
         List<GridPoint> gridPointsNeighbours;
 
@@ -65,10 +65,10 @@ public class SimulationGrid : MonoBehaviour
             float xCoord = verticalIndex * sectionSize;
             for (int horizontalIndex = 0; horizontalIndex < horizontalPointCount; horizontalIndex++)
             {
-                float yCoord = horizontalIndex * sectionSize;
+                float zCoord = horizontalIndex * sectionSize;
                 for (int depthIndex = 0; depthIndex < depthPointCount; depthIndex++)
                 {
-                    float zCoord = depthIndex * sectionSize;
+                    float yCoord = depthIndex * sectionSize;
                     Vector3 pointPosition = new Vector3(xCoord, yCoord, zCoord);
 
                     GridPoint newGridPoint = GridPoint.CreateGridpointGameobject(pointRepresentation, pointPosition, this);
@@ -182,5 +182,30 @@ public class SimulationGrid : MonoBehaviour
     public void SetPointRepresentation(GameObject pointRepresentation)
     {
         this.pointRepresentation = pointRepresentation;
+    }
+
+    public int GetHorizontalPointCount()
+    {
+        return this.horizontalPointCount;
+    }
+
+    public int GetVerticalPointCount()
+    {
+        return this.verticalPointCount;
+    }
+
+    public int GetDepthPointCount()
+    {
+        return this.depthPointCount;
+    }
+
+    public GridPoint[,,] GetGridPoints()
+    {
+        return this.gridPoints;
+    }
+
+    public List<GameObject> GetGameObjects()
+    {
+        return this.pointObjects;
     }
 }

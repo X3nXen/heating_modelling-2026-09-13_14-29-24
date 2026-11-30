@@ -211,4 +211,9 @@ public abstract class ASimulationObject : MonoBehaviour, IInformationPanelOpener
     {
         this.originalScale = scale;
     }
+
+    public bool GetCanMove()
+    {
+        return this.canMove;
+    }
 }

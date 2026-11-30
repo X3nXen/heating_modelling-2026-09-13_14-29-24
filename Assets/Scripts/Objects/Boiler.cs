@@ -70,4 +70,9 @@ public class Boiler : ASimulationObject, IRadiatingObject
         this.radiationHeat = radiationHeat;
         this.editableDefaultValues[InformationFlag.OBJECT_TEMPERATURE] = this.radiationHeat.ToString();
     }
+
+    public float GetRadiationHeat()
+    {
+        return this.radiationHeat;
+    }
 }

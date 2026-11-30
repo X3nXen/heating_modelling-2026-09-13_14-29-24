@@ -40,7 +40,7 @@ public class BuildingManager: MonoBehaviour
     private float yScale;
     private float zScale;
 
-    private void Awake()
+    public void Awake()
     {
         cameraPos = Camera.main.transform;
         baseMaterial = ResourceLoader.Get("Materials/BrickWall") as Material;
@@ -263,5 +263,20 @@ public class BuildingManager: MonoBehaviour
     public List<ClickDrawingObject> GetWallClickDrawingObjects()
     {
         return this.wallClickDrawingObjects;
+    }
+
+    public List<GameObject> GetWalls()
+    {
+        return this.walls;
+    }
+
+    public GameObject GetCollisionBox()
+    {
+        return this.collisionBox;
+    }
+
+    public GameObject GetCeiling()
+    {
+        return this.ceiling;
     }
 }

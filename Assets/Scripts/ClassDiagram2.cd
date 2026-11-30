@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="NameAndType">
+<ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="FullSignature">
   <Class Name="SimulationManager">
-    <Position X="13.5" Y="22.5" Width="3.25" />
+    <Position X="18.25" Y="25" Width="3.5" />
     <Members>
       <Method Name="AddToSimulationObjects" Hidden="true" />
       <Method Name="CloseInformationPanel" Hidden="true" />
@@ -39,15 +39,15 @@
       <Field Name="placedSimulationObjects" />
     </ShowAsCollectionAssociation>
   </Class>
-  <Class Name="SaveOnExit">
-    <Position X="15.25" Y="32.25" Width="3" />
+  <Class Name="SaveOnExit" Collapsed="true">
+    <Position X="33.75" Y="27.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAABAAAAgAAAAAAAAAAAAAAAAAAAAAAACCAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\SaveOnExit.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SceneStateData">
-    <Position X="22.5" Y="32.25" Width="3" />
+    <Position X="17.5" Y="37" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\SaveOnExit.cs</FileName>
@@ -56,15 +56,15 @@
       <Field Name="objects" />
     </ShowAsCollectionAssociation>
   </Class>
-  <Class Name="LoadFromFile">
-    <Position X="18.75" Y="32.25" Width="3" />
+  <Class Name="LoadFromFile" Collapsed="true">
+    <Position X="35.5" Y="26.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAACAgAAAAAEAAAAAAAAAAAAAAAAAACAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\LoadFromFile.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="UIController">
-    <Position X="17.75" Y="22.5" Width="4" />
+    <Position X="12.75" Y="16.25" Width="3.75" />
     <Members>
       <Method Name="GetGlobalInformationInsideTemperature" Hidden="true" />
       <Method Name="GetGlobalInformationOutsideTemperature" Hidden="true" />
@@ -86,7 +86,7 @@
     </ShowAsAssociation>
   </Class>
   <Class Name="MenuUIElement">
-    <Position X="22" Y="23.25" Width="3" />
+    <Position X="1.25" Y="39.25" Width="2.5" />
     <Members>
       <Method Name="SetCollapseElements" Hidden="true" />
     </Members>
@@ -99,7 +99,7 @@
     </ShowAsCollectionAssociation>
   </Class>
   <Class Name="InformationPanelController">
-    <Position X="23.75" Y="27" Width="4.25" />
+    <Position X="7.25" Y="18.25" Width="4.25" />
     <Members>
       <Method Name="GetDoorMaterialInputValue" Hidden="true" />
       <Method Name="GetObjectTemperatureInputValue" Hidden="true" />
@@ -112,7 +112,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="DragAndDropUIElement">
-    <Position X="28.75" Y="26.75" Width="3" />
+    <Position X="5.25" Y="38.5" Width="3" />
     <Members>
       <Method Name="SetAddObject" Hidden="true" />
       <Method Name="SetCanDrag" Hidden="true" />
@@ -130,7 +130,7 @@
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="UIObject">
-    <Position X="30" Y="23.25" Width="1.75" />
+    <Position X="5.75" Y="35.75" Width="1.75" />
     <Members>
       <Method Name="SetDisplayImage" Hidden="true" />
       <Method Name="SetDisplayName" Hidden="true" />
@@ -141,7 +141,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="ASimulationObject">
-    <Position X="10.25" Y="30.75" Width="3.5" />
+    <Position X="23" Y="25" Width="7" />
     <Members>
       <Method Name="GetCurrentScale" Hidden="true" />
       <Method Name="GetDiffusivity" Hidden="true" />
@@ -158,61 +158,61 @@
       <Method Name="SetEqualTo" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAEABhgBApIQBBDADC8AKgABIARCAgUAECGGAAQAk=</HashCode>
+      <HashCode>AAAAEABhgBApIQBBDADC8AKgABIARCAgUIECGGAAQAk=</HashCode>
       <FileName>Assets\Scripts\Objects\ASimulationObject.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.242" />
   </Class>
   <Class Name="Boiler">
-    <Position X="6" Y="39.5" Width="2.25" />
+    <Position X="16.25" Y="33.25" Width="2.25" />
     <Members>
       <Method Name="SetEqualTo" Hidden="true" />
       <Method Name="SetRadiationHeat" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAEAAAABAAAAAAAAAQAAAUAACAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAEAAAABAAAAAAAAAQAAAUAACAAQAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\Boiler.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="Fireplace">
-    <Position X="13.5" Y="39.5" Width="2.25" />
+    <Position X="31.25" Y="33.25" Width="2.25" />
     <Members>
       <Method Name="SetEqualTo" Hidden="true" />
       <Method Name="SetRadiationHeat" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAEAAAABAAAAAAAAAQAAAUAACAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAEAAAABAAAAAAAAAQAAAUAACAAQAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\Fireplace.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="Radiator">
-    <Position X="8.5" Y="39.5" Width="2.25" />
+    <Position X="25.25" Y="33.25" Width="2.25" />
     <Members>
       <Method Name="SetEqualTo" Hidden="true" />
       <Method Name="SetRadiationHeat" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAEAAAABAAAAAAAAAQAAAUAACAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAEAAAABAAAAAAAAAQAAAUAACAAQAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\Radiator.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="ACUnit">
-    <Position X="11" Y="39.5" Width="2.25" />
+    <Position X="28.25" Y="33.25" Width="2.25" />
     <Members>
       <Method Name="SetEqualTo" Hidden="true" />
       <Method Name="SetRadiationHeat" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAEAAAABAAAAAAAAAQAAAUAACAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAEAAAABAAAAAAAAAQAAAUAACAAQAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\ACUnit.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="Door">
-    <Position X="1.25" Y="39.5" Width="2" />
+    <Position X="6.75" Y="33.25" Width="2.25" />
     <Members>
       <Method Name="GetDoorMaterial" Hidden="true" />
       <Method Name="SetEqualTo" Hidden="true" />
@@ -224,7 +224,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="Window">
-    <Position X="3.5" Y="39.5" Width="2.25" />
+    <Position X="9.5" Y="33.25" Width="2.25" />
     <Members>
       <Method Name="GetWindowMaterial" Hidden="true" />
       <Method Name="SetEqualTo" Hidden="true" />
@@ -236,21 +236,21 @@
     </TypeIdentifier>
   </Class>
   <Class Name="BoxHouse">
-    <Position X="6.5" Y="35" Width="2.25" />
+    <Position X="19.25" Y="33.25" Width="2.25" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAACAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\BoxHouse.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="LHouse">
-    <Position X="6.5" Y="33.25" Width="2.25" />
+    <Position X="22.25" Y="33.25" Width="2.25" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAACAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\LHouse.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Pipe">
-    <Position X="16" Y="39.5" Width="2.25" />
+    <Position X="34.25" Y="33.25" Width="2.25" />
     <Members>
       <Method Name="GetRadiationHeat" Hidden="true" />
       <Method Name="SetEqualTo" Hidden="true" />
@@ -263,7 +263,7 @@
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="Wall">
-    <Position X="18.5" Y="39.5" Width="2.25" />
+    <Position X="37.25" Y="33.25" Width="2.25" />
     <Members>
       <Method Name="GetCanDelete" Hidden="true" />
       <Method Name="GetIsInsulated" Hidden="true" />
@@ -279,7 +279,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="BuildingManager">
-    <Position X="5.5" Y="26.25" Width="4" />
+    <Position X="17.75" Y="17" Width="3.75" />
     <Members>
       <Method Name="GetFloorClickDrawingObject" Hidden="true" />
       <Method Name="GetFloorObject" Hidden="true" />
@@ -293,12 +293,12 @@
       <Method Name="SetBuildingObject" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>aAAAQQgSTIggAgEEAAQAAACIgQAhgECAQaAAACkIAEE=</HashCode>
+      <HashCode>aAAAQQgSTIhgAgEEAAQAAACIgQAhgEiAQaAAACkIAFE=</HashCode>
       <FileName>Assets\Scripts\Objects\BuildingManager.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="ClickDrawingObject">
-    <Position X="23.75" Y="36.5" Width="3" />
+  <Class Name="ClickDrawingObject" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="32" Y="26.5" Width="1.75" />
     <Members>
       <Method Name="GetIsDragging" Hidden="true" />
       <Method Name="GetIsDrawing" Hidden="true" />
@@ -312,10 +312,10 @@
       <HashCode>gAAACAAMAAAIIACIABAEEAEgAAAgQAAACAIQCAAEASA=</HashCode>
       <FileName>Assets\Scripts\Objects\ClickDrawingObject.cs</FileName>
     </TypeIdentifier>
-    <Lollipop Position="0.2" />
+    <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="Floor">
-    <Position X="21" Y="39.5" Width="2.25" />
+    <Position X="40.25" Y="33.25" Width="2.25" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAEAACAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\Floor.cs</FileName>
@@ -323,14 +323,14 @@
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="ASimulationObjectPrefab">
-    <Position X="28.5" Y="32.25" Width="2" />
+    <Position X="18.5" Y="38.75" Width="2" />
     <TypeIdentifier>
       <HashCode>AAAAABCEAAAAACBAAADAIAAKACAAAAEAAAgAAAAAACA=</HashCode>
       <FileName>Assets\Scripts\Helpers\ASimulationObjectPrefab.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SimulationGrid">
-    <Position X="9.75" Y="20" Width="2.5" />
+    <Position X="9.75" Y="25.75" Width="2.75" />
     <Members>
       <Method Name="GetAverageInsideTemperature" Hidden="true" />
       <Method Name="SetDepth" Hidden="true" />
@@ -340,7 +340,7 @@
       <Method Name="SetView" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>gAgAAAAAAAAgiAgAhCAAAEAAIAAAEQWUAAAAIECCgAI=</HashCode>
+      <HashCode>gAgAAAACAAAgiIgghCAAAkAAIAAAEQWUAAAAIECGgAI=</HashCode>
       <FileName>Assets\Scripts\Grid\SimulationGrid.cs</FileName>
     </TypeIdentifier>
     <ShowAsCollectionAssociation>
@@ -348,7 +348,7 @@
     </ShowAsCollectionAssociation>
   </Class>
   <Class Name="GridPoint">
-    <Position X="4.25" Y="20" Width="3" />
+    <Position X="12.5" Y="33.25" Width="3" />
     <Members>
       <Method Name="GetCurrentHeat" Hidden="true" />
       <Method Name="GetOutsideHeat" Hidden="true" />
@@ -364,12 +364,12 @@
       <Method Name="SetVisibleMaterial" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAEggEREBACAAQgAYAAACEAIIAgsQBAEcAQCCQAKAAg=</HashCode>
+      <HashCode>AAEggEZEBACAIQoAYAAACEAMYAhsQBAEcAQCCQAKAAg=</HashCode>
       <FileName>Assets\Scripts\Grid\GridPoint.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="CameraMovement">
-    <Position X="12.75" Y="16.25" Width="2" />
+    <Position X="14.75" Y="26" Width="2" />
     <Members>
       <Method Name="IsFreeMovement" Hidden="true" />
       <Method Name="SetFreeMovement" Hidden="true" />
@@ -379,71 +379,71 @@
       <FileName>Assets\Scripts\Helpers\CameraMovement.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="EnumHelper">
-    <Position X="6.5" Y="36.5" Width="1.5" />
+  <Class Name="EnumHelper" Collapsed="true">
+    <Position X="33.75" Y="26.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAEAAAACAAAACAAAAAAAAAAAAAAAAAAAAAGAQAAAA=</HashCode>
       <FileName>Assets\Scripts\Helpers\EnumHelper.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="ResourceLoader">
-    <Position X="17.5" Y="19.5" Width="3.25" />
+  <Class Name="ResourceLoader" Collapsed="true">
+    <Position X="32" Y="27.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AEAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAgAAAAAAAAA=</HashCode>
+      <HashCode>AEAAAAAAAAAAAABAAAAAAEAAAAAAAAAAAgAAAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Helpers\ResourceLoader.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Interface Name="IInformationPanelOpener">
-    <Position X="11.25" Y="27" Width="1.5" />
+  <Interface Name="IInformationPanelOpener" Collapsed="true">
+    <Position X="32" Y="28.75" Width="2" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAABAAAAAAAAQAAAAAAAAAAAEAAAEAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\AInformationPanelOpener.cs</FileName>
     </TypeIdentifier>
   </Interface>
   <Interface Name="IDragAndDropObject">
-    <Position X="17.75" Y="35.75" Width="2.25" />
+    <Position X="5.25" Y="28" Width="2.25" />
     <TypeIdentifier>
       <HashCode>AAAAAAABAAAAIAAAAACAgAAgAAAABAAAAAEAAEAAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\IDragAndDropObject.cs</FileName>
     </TypeIdentifier>
   </Interface>
   <Interface Name="IPlaceableObject">
-    <Position X="14.5" Y="35.75" Width="2" />
+    <Position X="5.25" Y="24.75" Width="2" />
     <TypeIdentifier>
       <HashCode>AAAAAAAgABAAAAABAAAAAAKAAAAAAAAAAAACACAAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\IPlaceableObject.cs</FileName>
     </TypeIdentifier>
   </Interface>
-  <Interface Name="IRadiatingObject">
-    <Position X="21" Y="35.75" Width="2" />
+  <Interface Name="IRadiatingObject" Collapsed="true">
+    <Position X="33.75" Y="28.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\IRadiatingObject.cs</FileName>
     </TypeIdentifier>
   </Interface>
-  <Enum Name="WallMaterial">
-    <Position X="4" Y="34.75" Width="1.5" />
+  <Enum Name="WallMaterial" Collapsed="true">
+    <Position X="35.5" Y="29.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAQAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\WallMaterial.cs</FileName>
     </TypeIdentifier>
   </Enum>
-  <Enum Name="WindowMaterial">
-    <Position X="4" Y="37.25" Width="1.5" />
+  <Enum Name="WindowMaterial" Collapsed="true">
+    <Position X="32" Y="30.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AQAAAAAABAAAAgAAAAAAAAAAAAAAAAgAAAAAAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Objects\WindowMaterial.cs</FileName>
     </TypeIdentifier>
   </Enum>
-  <Enum Name="DoorMaterial">
-    <Position X="1.75" Y="37.25" Width="1.5" />
+  <Enum Name="DoorMaterial" Collapsed="true">
+    <Position X="32" Y="29.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAEAAAAACAA=</HashCode>
       <FileName>Assets\Scripts\Objects\DoorMaterial.cs</FileName>
     </TypeIdentifier>
   </Enum>
-  <Enum Name="InformationFlag">
-    <Position X="15.5" Y="19.5" Width="1.75" />
+  <Enum Name="InformationFlag" Collapsed="true">
+    <Position X="33.75" Y="29.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>gDAAAAAAQAAACQAAAAAABAAAAIAAAAAAAAAAAAAAAAU=</HashCode>
       <FileName>Assets\Scripts\Objects\InformationFlag.cs</FileName>

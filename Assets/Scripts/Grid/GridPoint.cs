@@ -48,10 +48,9 @@ public class GridPoint: ASimulationObject
             return;
         }
 
-        float safeSection = Mathf.Max(sectionSize, 0.0001f);
-        float geom = timeStep / (safeSection * safeSection);
+        float geom = timeStep / (sectionSize * sectionSize);
         bool isAir = Mathf.Abs(diffusivity - 1.9e-5f) < 1e-8f;
-        float myY = this.gameObject.transform.position.y;
+        float pointY = this.gameObject.transform.position.y;
 
         float sum = 0f;
         float radiationGain = 0f;
@@ -68,8 +67,7 @@ public class GridPoint: ASimulationObject
             if (nHeat < minHeat) minHeat = nHeat;
             if (nHeat > maxHeat) maxHeat = nHeat;
 
-            bool neighborRadiates = point.isLocked || Mathf.Abs(point.diffusivity - 1.9e-5f) >= 1e-8f;
-            if (neighborRadiates && nHeat > currentHeat)
+            if ((point.isLocked || Mathf.Abs(point.diffusivity - 1.9e-5f) >= 1e-8f) && nHeat > currentHeat)
             {
                 float airAttenuation = isAir ? 0.01f : 1f;
                 radiationGain += (nHeat - currentHeat) * 0.0005f * airAttenuation * timeStep;
@@ -77,7 +75,7 @@ public class GridPoint: ASimulationObject
 
             if (isAir)
             {
-                float dy = point.gameObject.transform.position.y - myY;
+                float dy = point.gameObject.transform.position.y - pointY;
 
                 if (dy > 0.01f && currentHeat > nHeat)
                 {
@@ -245,5 +243,45 @@ public class GridPoint: ASimulationObject
     public bool GetIsLocked()
     {
         return this.isLocked;
+    }
+
+    public float GetNextHeat()
+    {
+        return this.nextHeat;
+    }
+
+    public Material GetBarelyVisibleMaterial()
+    {
+        return this.barelyVisibleMaterial;
+    }
+
+    public Material GetHeatmapMaterial() 
+    {
+        return this.heatmapMaterial;
+    }
+
+    public Material GetVisibleMaterial()
+    {
+        return this.visibleMaterial;
+    }
+
+    public List<GridPoint> GetNeighbors()
+    {
+        return this.neighbors;
+    }
+
+    public Gradient GetGradient()
+    {
+        return this.heatGradient;
+    }
+
+    public MaterialPropertyBlock GetPropertyBlock()
+    {
+        return this.propBlock;
+    }
+
+    public void SetIsInside(bool isInside)
+    {
+        this.isInside = isInside;
     }
 }

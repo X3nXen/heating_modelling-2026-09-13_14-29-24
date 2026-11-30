@@ -40,4 +40,9 @@ public static class ResourceLoader
         loadedData.Add(path, data);
         return data;
     }
+
+    public static Dictionary<string, Object[]> GetLoadedData()
+    {
+        return loadedData;
+    }
 }
